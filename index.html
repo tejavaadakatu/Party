@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Where is the Party Madam gaaruu?</title>
+
+    <style>
+        body {
+            background-color: #fce4ec;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #ad1457;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #e91e63;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #757575;
+            color: white;
+            position: relative;
+        }
+
+        .celebration {
+            display: none;
+            text-align: center;
+        }
+
+        img {
+            max-width: 300px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="question">
+        <h1>Madam, where is the Party🫠 💖?</h1>
+        <h1>istha antay yes click cheyyari..</h1>
+        <h1>lekuntay no click cheyyari...😒</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="celebration" class="celebration">
+        <h1>Naaki telsu madma meeru yes antaru ani...💗</h1>
+        <h1>Happy Birthday Madam ❤️</h1>
+        <img src="bdayimage.jpg" alt="Happy Dance">
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const question = document.getElementById("question");
+        const celebration = document.getElementById("celebration");
+
+        const phrases = [
+            "No",
+            "Are you sure?",
+            "Really sure??",
+            "Think again!",
+            "Last chance!",
+            "Surely not?",
+            "You're breaking my heart 💔",
+            "Have a heart!",
+            "Change your mind?"
+        ];
+
+        let count = 0;
+        let yesScale = 1;
+
+        function moveNo() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            noBtn.style.position = "absolute";
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+
+            noBtn.innerText = phrases[Math.min(count, phrases.length - 1)];
+            count++;
+
+            yesScale += 0.3;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        noBtn.addEventListener("mouseover", moveNo);
+        noBtn.addEventListener("click", moveNo);
+
+        yesBtn.addEventListener("click", () => {
+            question.style.display = "none";
+            celebration.style.display = "block";
+        });
+    </script>
+
+</body>
+</html>
